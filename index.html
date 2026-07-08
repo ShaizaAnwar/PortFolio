@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Shaiza Anwar, a Computer Science Student & Brand Designer. Discover software systems, OOP databases, and interface designs engineered with high precision.">
+  <title>Shaiza Anwar &mdash; Portfolio</title>
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Noise Overlay for Premium Texture -->
+  <div class="noise-overlay"></div>
+
+  <!-- Real-time global backdrop canvas (Full page backdrop fixed) -->
+  <canvas id="global-backdrop-canvas"></canvas>
+
+  <!-- Premium Pill Navigation Header -->
+  <header class="header" id="main-header">
+    <div class="header-inner">
+      <a href="#hero" class="logo" id="header-logo">
+        S. ANWAR<span class="logo-dot"></span>
+      </a>
+      
+      <!-- Nav Menu Links -->
+      <nav class="nav-menu" id="desktop-nav">
+        <a href="#about" class="nav-link" id="nav-link-about">About</a>
+        <a href="#skills" class="nav-link" id="nav-link-skills">Skills</a>
+        <a href="#projects" class="nav-link" id="nav-link-projects">Projects</a>
+        <a href="#certifications" class="nav-link" id="nav-link-certs">Credentials</a>
+      </nav>
+
+      <a href="#contact" class="nav-cta" id="nav-link-contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Interactive Hero Section (Left aligned text with centerpiece VS Code editor) -->
+  <section class="hero" id="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <!-- Left Column: Typography & CTAs -->
+      <div class="hero-content">
+        <div class="hero-tag" id="hero-badge">PORTFOLIO</div>
+        <h1 class="hero-title" id="main-title">
+          Computer Science student building software at the intersection of logic and layout clarity.
+        </h1>
+        
+        <p class="hero-description" id="main-intro">
+          Hi, I'm Shaiza. I'm currently studying for a BS in Computer Science at COMSATS University Islamabad. I write clean, structured code in Java, Python, and C++, with a strong interest in building front-end user interfaces and learning how to apply AI and Machine Learning models to real-world problems. My prior work leading design at PreMed.PK and MedSchool.PK taught me how to govern design layouts with proportion and grids, which I now bring to my software projects.
+        </p>
+        
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" id="btn-explore-work">
+            Explore Projects
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-secondary" id="btn-get-in-touch">Contact Details</a>
+        </div>
+      </div>
+
+      <!-- Right Column: Upscaled Centerpiece VS Code Workspace Mockup -->
+      <div class="hero-visual" id="hero-visual-container">
+        <div class="workspace-composition">
+          
+          <!-- Background Window 1: GitHub Repository Card (Top-Left Background layer) -->
+          <div class="workspace-window window-github" id="window-github">
+            <div class="window-header">
+              <div class="window-dots">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <span class="window-title">github.com/ShaizaAnwar</span>
+            </div>
+            <div class="window-body font-mono">
+              <div class="github-repo-title">shaiza-portfolio</div>
+              <div class="github-stats">
+                <div class="github-stat">branch: main</div>
+                <div class="github-stat">commits: 27 commits</div>
+                <div class="github-stat">deploy: Last deployment</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Central Workspace Window: Real VS Code Editor Centerpiece -->
+          <div class="workspace-window window-editor" id="window-editor">
+            <!-- Window header title bar -->
+            <div class="window-header">
+              <div class="window-dots">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <span class="window-title">Visual Studio Code - shaiza-portfolio</span>
+            </div>
+            
+            <!-- VS Code interface row -->
+            <div class="editor-interface-wrapper">
+              
+              <!-- VS Code Activity Bar (Left vertical strip) -->
+              <div class="editor-activity-bar">
+                <div class="activity-icon active">📁</div>
+                <div class="activity-icon">🔍</div>
+                <div class="activity-icon">🌿</div>
+                <div class="activity-icon">⚙️</div>
+              </div>
+
+              <!-- VS Code Explorer Sidebar (File list tree) -->
+              <div class="editor-explorer-sidebar">
+                <div class="explorer-title">EXPLORER</div>
+                <div class="explorer-folder active">📂 src</div>
+                <div class="explorer-file-list" id="explorer-file-list">
+                  <div class="explorer-file" data-filename="Dashboard.tsx">⚛️ Dashboard.tsx</div>
+                  <div class="explorer-file" data-filename="api.ts">⚛️ api.ts</div>
+                  <div class="explorer-file" data-filename="server.js">⚙️ server.js</div>
+                  <div class="explorer-file" data-filename="database.sql">📊 database.sql</div>
+                  <div class="explorer-file" data-filename="styles.css">🌐 styles.css</div>
+                  <div class="explorer-file" data-filename="app.py">🐍 app.py</div>
+                  <div class="explorer-file" data-filename="AuthService.java">☕ AuthService.java</div>
+                  <div class="explorer-file" data-filename="Graph.cpp">⚙️ Graph.cpp</div>
+                  <div class="explorer-file" data-filename="README.md">📝 README.md</div>
+                </div>
+              </div>
+
+              <!-- VS Code Main Editor Workspace -->
+              <div class="editor-main">
+                <!-- File tabs bar (Populated dynamically by script.js) -->
+                <div class="editor-tabs" id="editor-tabs-bar"></div>
+                
+                <!-- Code body text space -->
+                <div class="editor-body-wrapper">
+                  <!-- Gutter line numbers -->
+                  <div class="editor-gutter">
+                    <span>1</span>
+                    <span>2</span>
+                    <span>3</span>
+                    <span>4</span>
+                    <span>5</span>
+                    <span>6</span>
+                  </div>
+                  
+                  <!-- Dynamic syntax code area -->
+                  <div class="editor-code font-mono">
+                    <span id="editor-code-body"></span><span class="editor-cursor">|</span>
+                  </div>
+
+                  <!-- Minimap panel -->
+                  <div class="editor-minimap">
+                    <div class="minimap-block"></div>
+                    <div class="minimap-block short"></div>
+                    <div class="minimap-block"></div>
+                    <div class="minimap-block short"></div>
+                  </div>
+                </div>
+
+                <!-- Status Bar -->
+                <div class="editor-status-bar">
+                  <span class="status-left">🌿 main</span>
+                  <span class="status-right">UTF-8 &nbsp;&nbsp; Spaces: 4</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Background Window 2: Supporting Terminal (Bottom-Right Background layer) -->
+          <div class="workspace-window window-terminal" id="window-terminal">
+            <div class="window-header">
+              <div class="window-dots">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <span class="window-title">bash - terminal</span>
+            </div>
+            <div class="window-body font-mono">
+              <div class="term-line">shaiza:~$ npm run dev</div>
+              <div class="term-line-output">Compiled successfully</div>
+              <div class="term-line-output">Ready in 320ms</div>
+              <div class="term-line-output">Watching files...</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Education Timeline -->
+  <section id="about" class="reveal">
+    <div class="container about-grid">
+      <div class="about-left">
+        <div class="section-label">Identity</div>
+        <h2 class="section-title" id="about-heading">My Journey</h2>
+        <p class="about-summary" id="about-summary-text">
+          I am a Computer Science student at COMSATS University Islamabad. My journey started in visual design, where I spent several years leading layout and brand design at PreMed.PK, MedSchool.PK, and as Project Head. Transitioning to software development allowed me to connect my layout experience with logical systems. I focus on writing reliable backend code in Java, Python, and C++, developing semantic front-end layouts in HTML and CSS, and expanding my focus into AI and Machine Learning.
+        </p>
+        <p class="about-context" id="about-experience-text">
+          I believe that software engineering is about continuous learning and attention to detail. Whether I'm building data structures for trading simulations, relational database schemas, or client interfaces, I aim to write code that is clean under the hood and clear on the screen.
+        </p>
+      </div>
+      
+      <div class="about-right">
+        <div class="section-label">Timeline</div>
+        <h2 class="section-title" id="edu-heading">Education</h2>
+        
+        <div class="timeline" id="edu-timeline">
+          <!-- COMSATS -->
+          <div class="timeline-item" id="edu-comsats">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2025 &ndash; Present (Expected 2029)</div>
+            <h3 class="timeline-title">Bachelor of Science in Computer Science</h3>
+            <p class="timeline-subtitle">COMSATS University Islamabad</p>
+            <p class="timeline-location">Islamabad, Pakistan</p>
+            <span class="timeline-gpa">CGPA: 3.91 / 4.00</span>
+          </div>
+          
+          <!-- HSSC -->
+          <div class="timeline-item" id="edu-apsacs">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2021 &ndash; 2023</div>
+            <h3 class="timeline-title">Higher Secondary School (Pre-Medical)</h3>
+            <p class="timeline-subtitle">APSACS 208 Humayun Road</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Capability Showcase (Cardless Typographic Grid) -->
+  <section id="skills" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Capabilities</span>
+        <h2 class="section-title" id="skills-heading">Technical Skills</h2>
+      </div>
+      
+      <div class="skills-showcase-typographic" id="skills-container">
+        
+        <!-- Row 1: Programming Languages -->
+        <div class="skills-showcase-row" id="skills-row-1">
+          <div class="skills-showcase-meta">
+            <span class="skills-showcase-num">01</span>
+            <h3 class="skills-showcase-title">Programming Languages</h3>
+            <p class="skills-showcase-desc">Constructing stable backend architectures and object-oriented systems logic.</p>
+          </div>
+          <div class="skills-showcase-content">
+            <div class="skills-pills">
+              <span class="skill-pill">Java</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">C++</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Frontend Development -->
+        <div class="skills-showcase-row" id="skills-row-2">
+          <div class="skills-showcase-meta">
+            <span class="skills-showcase-num">02</span>
+            <h3 class="skills-showcase-title">Frontend Development</h3>
+            <p class="skills-showcase-desc">Developing semantic markup, style cascades, and responsive structures.</p>
+          </div>
+          <div class="skills-showcase-content">
+            <div class="skills-pills">
+              <span class="skill-pill">HTML</span>
+              <span class="skill-pill">CSS</span>
+              <span class="skill-pill">Bootstrap</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Database Technologies -->
+        <div class="skills-showcase-row" id="skills-row-3">
+          <div class="skills-showcase-meta">
+            <span class="skills-showcase-num">03</span>
+            <h3 class="skills-showcase-title">Database Technologies</h3>
+            <p class="skills-showcase-desc">Designing, managing, and querying relational and document-based datastores.</p>
+          </div>
+          <div class="skills-showcase-content">
+            <div class="skills-pills">
+              <span class="skill-pill">Oracle SQL</span>
+              <span class="skill-pill">MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Computer Science Fundamentals -->
+        <div class="skills-showcase-row" id="skills-row-4">
+          <div class="skills-showcase-meta">
+            <span class="skills-showcase-num">04</span>
+            <h3 class="skills-showcase-title">Computer Science Fundamentals</h3>
+            <p class="skills-showcase-desc">Structuring database systems, algorithmic pathways, and software lifecycles.</p>
+          </div>
+          <div class="skills-showcase-content">
+            <div class="skills-pills">
+              <span class="skill-pill">Object-Oriented Programming (OOP)</span>
+              <span class="skill-pill">Data Structures</span>
+              <span class="skill-pill">Database Management Systems (DBMS)</span>
+              <span class="skill-pill">Software Engineering</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 5: Developer Tools -->
+        <div class="skills-showcase-row" id="skills-row-5">
+          <div class="skills-showcase-meta">
+            <span class="skills-showcase-num">05</span>
+            <h3 class="skills-showcase-title">Developer Tools</h3>
+            <p class="skills-showcase-desc">Leveraging version controls, compilation environments, and assistant engines.</p>
+          </div>
+          <div class="skills-showcase-content">
+            <div class="skills-pills">
+              <span class="skill-pill">Git</span>
+              <span class="skill-pill">GitHub</span>
+              <span class="skill-pill">Visual Studio Code</span>
+              <span class="skill-pill">IntelliJ IDEA</span>
+              <span class="skill-pill">ChatGPT</span>
+              <span class="skill-pill">Gemini</span>
+              <span class="skill-pill">Cursor</span>
+              <span class="skill-pill">Claude</span>
+              <span class="skill-pill">Antigravity</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 6: UI/UX & Design -->
+        <div class="skills-showcase-row" id="skills-row-6">
+          <div class="skills-showcase-meta">
+            <span class="skills-showcase-num">06</span>
+            <h3 class="skills-showcase-title">UI/UX & Design</h3>
+            <p class="skills-showcase-desc">Engineering visual identity grids, vector shapes, and brand illustrations.</p>
+          </div>
+          <div class="skills-showcase-content">
+            <div class="skills-pills">
+              <span class="skill-pill">Figma</span>
+              <span class="skill-pill">Adobe Illustrator</span>
+              <span class="skill-pill">Canva</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 7: Professional Skills -->
+        <div class="skills-showcase-row" id="skills-row-7">
+          <div class="skills-showcase-meta">
+            <span class="skills-showcase-num">07</span>
+            <h3 class="skills-showcase-title">Professional Skills</h3>
+            <p class="skills-showcase-desc">Executing collaborative group sprints and structured problem breakdowns.</p>
+          </div>
+          <div class="skills-showcase-content">
+            <div class="skills-pills">
+              <span class="skill-pill">Problem Solving</span>
+              <span class="skill-pill">Analytical Thinking</span>
+              <span class="skill-pill">Team Collaboration</span>
+              <span class="skill-pill">Leadership</span>
+              <span class="skill-pill">Communication</span>
+              <span class="skill-pill">Project Management</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section (Decoupled and independent from Hero Visuals) -->
+  <section id="projects" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Works</span>
+        <h2 class="section-title" id="projects-heading">Recent Work</h2>
+      </div>
+      
+      <div class="projects-grid" id="projects-container">
+        
+        <!-- Project 1 -->
+        <div class="project-card" id="project-card-1">
+          <div class="project-card-top">
+            <div class="project-meta-row">
+              <span class="project-num">01</span>
+              <div class="project-tech-list">
+                <span class="project-tech">Java</span>
+                <span class="project-tech">Java Swing</span>
+                <span class="project-tech">Oracle SQL</span>
+                <span class="project-tech">MongoDB</span>
+              </div>
+            </div>
+            <h3 class="project-title">Student Expense Management System</h3>
+            <p class="project-desc">
+              Developed a desktop-based expense tracker using Java Swing, connecting it to Oracle SQL and MongoDB databases. Built features for secure user login, budget category creation, and transaction history tracking.
+            </p>
+          </div>
+          <div class="project-card-bottom">
+            <a href="https://github.com/ShaizaAnwar" target="_blank" rel="noopener noreferrer" class="project-link" id="project-link-1">
+              View Repository
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Project 2 -->
+        <div class="project-card" id="project-card-2">
+          <div class="project-card-top">
+            <div class="project-meta-row">
+              <span class="project-num">02</span>
+              <div class="project-tech-list">
+                <span class="project-tech">C++</span>
+              </div>
+            </div>
+            <h3 class="project-title">Smart Grid Energy Trading System</h3>
+            <p class="project-desc">
+              Built a smart grid energy trading system in C++ using structures like hashing, min-heaps, and graph traversal. Modeled automated energy distribution and client transaction ledgers.
+            </p>
+          </div>
+          <div class="project-card-bottom">
+            <a href="https://github.com/ShaizaAnwar" target="_blank" rel="noopener noreferrer" class="project-link" id="project-link-2">
+              View Repository
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Project 3 -->
+        <div class="project-card" id="project-card-3">
+          <div class="project-card-top">
+            <div class="project-meta-row">
+              <span class="project-num">03</span>
+              <div class="project-tech-list">
+                <span class="project-tech">HTML5</span>
+                <span class="project-tech">CSS3</span>
+                <span class="project-tech">Bootstrap</span>
+              </div>
+            </div>
+            <h3 class="project-title">NeoTech Landing Page</h3>
+            <p class="project-desc">
+              Designed and developed a responsive tech-themed product landing page using HTML, CSS, and Bootstrap. Focused on building grid layouts, flex elements, and custom responsive breakpoints.
+            </p>
+          </div>
+          <div class="project-card-bottom">
+            <a href="https://github.com/ShaizaAnwar" target="_blank" rel="noopener noreferrer" class="project-link" id="project-link-3">
+              View Repository
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Project 4 -->
+        <div class="project-card" id="project-card-4">
+          <div class="project-card-top">
+            <div class="project-meta-row">
+              <span class="project-num">04</span>
+              <div class="project-tech-list">
+                <span class="project-tech">HTML5</span>
+                <span class="project-tech">CSS3</span>
+                <span class="project-tech">Bootstrap</span>
+              </div>
+            </div>
+            <h3 class="project-title">EcoVision Website</h3>
+            <p class="project-desc">
+              Built an environmental awareness landing site using HTML, CSS, and Bootstrap. Emphasized semantic layout structure, tab controls, and cross-browser stylesheet compatibility.
+            </p>
+          </div>
+          <div class="project-card-bottom">
+            <a href="https://github.com/ShaizaAnwar" target="_blank" rel="noopener noreferrer" class="project-link" id="project-link-4">
+              View Repository
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Project 5 -->
+        <div class="project-card" id="project-card-5">
+          <div class="project-card-top">
+            <div class="project-meta-row">
+              <span class="project-num">05</span>
+              <div class="project-tech-list">
+                <span class="project-tech">Java</span>
+                <span class="project-tech">Java Swing</span>
+              </div>
+            </div>
+            <h3 class="project-title">Student Result Management System</h3>
+            <p class="project-desc">
+              Created a Java Swing desktop application to record, manage, and display student grades, using object-oriented design and inheritance models.
+            </p>
+          </div>
+          <div class="project-card-bottom">
+            <a href="https://github.com/ShaizaAnwar" target="_blank" rel="noopener noreferrer" class="project-link" id="project-link-5">
+              View Repository
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Project 6 -->
+        <div class="project-card" id="project-card-6">
+          <div class="project-card-top">
+            <div class="project-meta-row">
+              <span class="project-num">06</span>
+              <div class="project-tech-list">
+                <span class="project-tech">Java</span>
+              </div>
+            </div>
+            <h3 class="project-title">Movie Ticket Management System</h3>
+            <p class="project-desc">
+              Developed a Java-based movie ticket booking manager in Java to handle ticket availability, cancellations, and timing schedules.
+            </p>
+          </div>
+          <div class="project-card-bottom">
+            <a href="https://github.com/ShaizaAnwar" target="_blank" rel="noopener noreferrer" class="project-link" id="project-link-6">
+              View Repository
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Project 7 -->
+        <div class="project-card" id="project-card-7">
+          <div class="project-card-top">
+            <div class="project-meta-row">
+              <span class="project-num">07</span>
+              <div class="project-tech-list">
+                <span class="project-tech">Python</span>
+              </div>
+            </div>
+            <h3 class="project-title">SmartBot</h3>
+            <p class="project-desc">
+              Developed a console-based rule chatbot in Python using conditional matching, text case normalization, and datetime modules.
+            </p>
+          </div>
+          <div class="project-card-bottom">
+            <a href="https://github.com/ShaizaAnwar" target="_blank" rel="noopener noreferrer" class="project-link" id="project-link-7">
+              View Repository
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="reveal">
+    <div class="container">
+      <div class="section-header" style="text-align: center;">
+        <span class="section-label">Credentials</span>
+        <h2 class="section-title" id="certs-heading">Certifications</h2>
+      </div>
+      
+      <div class="cert-card" id="cert-card-coursera">
+        <span class="cert-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/></svg>
+        </span>
+        <h3 class="cert-title" id="cert-title-text">AI For Everyone</h3>
+        <p class="cert-issuer" id="cert-issuer-text">DeepLearning.AI (Coursera)</p>
+        <p class="cert-date" id="cert-date-text">Completed July 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact Information -->
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <h2 class="footer-title" id="footer-heading">Let's connect.</h2>
+      <p class="footer-desc" id="footer-description">
+        I am always open to discussing computer science topics, software projects, or layout design systems. Reach out directly via email or connect with me on LinkedIn.
+      </p>
+      
+      <div class="social-links" id="social-links-container">
+        <!-- Email -->
+        <a href="mailto:shaizaanwar04@gmail.com" class="social-link" id="contact-link-email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          shaizaanwar04@gmail.com
+        </a>
+        
+        <!-- GitHub -->
+        <a href="https://github.com/ShaizaAnwar" target="_blank" rel="noopener noreferrer" class="social-link" id="contact-link-github">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub
+        </a>
+        
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/shaizaanwar/" target="_blank" rel="noopener noreferrer" class="social-link" id="contact-link-linkedin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      
+      <p class="copyright" id="footer-copyright">&copy; <span id="current-year">2026</span> Shaiza Anwar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Vanilla JS Script -->
+  <script src="script.js"></script>
+</body>
+</html>
