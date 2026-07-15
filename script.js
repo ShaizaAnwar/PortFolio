@@ -1,11 +1,49 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Remove page-load loading class sequence trigger
+  window.addEventListener('load', () => {
+    document.body.classList.remove('loading');
+  });
+  // Fallback if load event already fired or is slow
+  setTimeout(() => {
+    document.body.classList.remove('loading');
+  }, 100);
+
+  // Global mouse coordinates for cursor spotlight
+  let mouseX = -500;
+  let mouseY = -500;
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
   // -------------------------------------------------------------
-  // 1. Navigation Scroll and Active Highlight Logic
+  // 1. Navigation Scroll, Active Highlight & Hover Slider Backdrop Tracker
   // -------------------------------------------------------------
   const header = document.getElementById('main-header');
   const sections = document.querySelectorAll('section, footer');
   const navLinks = document.querySelectorAll('.nav-menu .nav-link');
+  
+  const navSlider = document.getElementById('nav-slider');
+  const navMenu = document.getElementById('desktop-nav');
+
+  navLinks.forEach(link => {
+    link.addEventListener('mouseenter', () => {
+      const linkRect = link.getBoundingClientRect();
+      const menuRect = navMenu.getBoundingClientRect();
+      
+      const left = linkRect.left - menuRect.left;
+      const width = linkRect.width;
+
+      navSlider.style.opacity = '1';
+      navSlider.style.width = `${width}px`;
+      navSlider.style.transform = `translateX(${left}px) translateY(-50%)`;
+    });
+  });
+
+  navMenu.addEventListener('mouseleave', () => {
+    navSlider.style.opacity = '0';
+  });
 
   const handleScroll = () => {
     if (window.scrollY > 40) {
@@ -38,9 +76,21 @@ document.addEventListener('DOMContentLoaded', () => {
   handleScroll();
 
   // -------------------------------------------------------------
-  // 2. Scroll Reveal Entrance Animations
+  // 2. Cinematic Scroll Reveal Entrance Animations
   // -------------------------------------------------------------
-  const revealElements = document.querySelectorAll('.reveal');
+  const revealElements = document.querySelectorAll('.reveal-hero, .reveal-about, .reveal-skills, .reveal-projects, .reveal-certs, .reveal-contact');
+  
+  // Set stagger transition delays
+  const skillRows = document.querySelectorAll('.reveal-skills .skills-showcase-row');
+  skillRows.forEach((row, i) => {
+    row.style.transitionDelay = `${i * 0.14}s`;
+  });
+
+  const projectCards = document.querySelectorAll('.reveal-projects .project-card');
+  projectCards.forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.12}s`;
+  });
+
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -49,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }, {
-    threshold: 0.08,
+    threshold: 0.05,
     rootMargin: '0px 0px -40px 0px'
   });
 
@@ -62,7 +112,60 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // 3. Random Developer Workflow & Dynamic 2-Tab Limiter Script
+  // 3. Premium Interactive Spotlight Card & Magnetic Button Effects
+  // -------------------------------------------------------------
+  // Card cursor spotlight & 3D tilt interaction
+  projectCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+
+      // Parallax Glass sheen reflection coordinate translation (-15px to 15px)
+      const rx = (x / rect.width) * 30 - 15;
+      const ry = (y / rect.height) * 30 - 15;
+      card.style.setProperty('--rx', rx);
+      card.style.setProperty('--ry', ry);
+
+      // 3D Tilt calculation (max 6 degrees tilt)
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const tiltX = ((y - centerY) / centerY) * -6;
+      const tiltY = ((x - centerX) / centerX) * 6;
+
+      card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-6px)`;
+    });
+
+    card.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s';
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.setProperty('--rx', '0');
+      card.style.setProperty('--ry', '0');
+    });
+  });
+
+  // Magnetic displacement on buttons and social icons
+  const magnetics = document.querySelectorAll('.btn, .nav-cta, .social-link');
+  magnetics.forEach(elem => {
+    const isSocial = elem.classList.contains('social-link');
+    elem.addEventListener('mousemove', (e) => {
+      const rect = elem.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      const scaleFactor = isSocial ? ' scale(1.08) translateY(-2px)' : '';
+      elem.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px)${scaleFactor}`;
+    });
+    elem.addEventListener('mouseleave', () => {
+      elem.style.transform = '';
+    });
+  });
+
+  // -------------------------------------------------------------
+  // 4. Random Developer Workflow & Dynamic 2-Tab Limiter Script
   // -------------------------------------------------------------
   const projectFiles = [
     {
@@ -362,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
   startRandomCodingWorkflow();
 
   // -------------------------------------------------------------
-  // 4. Interactive 3D Workspace tilt physics (Parallax displacement)
+  // 5. Interactive 3D Workspace tilt physics (Parallax displacement)
   // -------------------------------------------------------------
   const heroVisual = document.getElementById('hero-visual-container');
   const workspace = document.querySelector('.workspace-composition');
@@ -397,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // -------------------------------------------------------------
-  // 5. Fixed Backdrop Canvas: High-Visibility Technology Environment
+  // 6. Fixed Backdrop Canvas: High-Visibility Technology Environment
   // -------------------------------------------------------------
   const canvas = document.getElementById('global-backdrop-canvas');
   if (canvas) {
@@ -425,13 +528,14 @@ document.addEventListener('DOMContentLoaded', () => {
         this.r = Math.random() * (rMax - rMin) + rMin;
         this.x = Math.random() * width;
         this.y = Math.random() * height;
-        this.vx = (Math.random() - 0.5) * 0.45;
-        this.vy = (Math.random() - 0.5) * 0.45;
+        this.vx = (Math.random() - 0.5) * 0.35;
+        this.vy = (Math.random() - 0.5) * 0.35;
       }
 
       update() {
-        this.x += this.vx;
-        this.y += this.vy;
+        const driftTime = Date.now() * 0.0003;
+        this.x += this.vx + Math.sin(driftTime + this.x * 0.01) * 0.15;
+        this.y += this.vy + Math.cos(driftTime + this.y * 0.01) * 0.15;
 
         if (this.x < -this.r) this.x = width + this.r;
         if (this.x > width + this.r) this.x = -this.r;
@@ -469,6 +573,18 @@ document.addEventListener('DOMContentLoaded', () => {
         this.x += this.vx;
         this.y += this.vy;
         
+        // Mouse spotlight physics
+        const scrollOffset = window.scrollY * this.depth * 0.16;
+        const renderY = this.y - scrollOffset;
+        const dx = this.x - mouseX;
+        const dy = renderY - mouseY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 180) {
+          const force = (180 - dist) * 0.02 * this.depth;
+          this.x += (dx / dist) * force;
+          this.y += (dy / dist) * force;
+        }
+
         if (this.y < -50 || this.x < -50 || this.x > width + 50) {
           this.reset(false);
         }
@@ -503,6 +619,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
       update() {
         this.y += this.vy;
+        
+        // Mouse spotlight physics
+        const scrollOffset = window.scrollY * this.depth * 0.16;
+        const renderY = this.y - scrollOffset;
+        const dx = this.x - mouseX;
+        const dy = renderY - mouseY;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          const force = (120 - dist) * 0.015 * this.depth;
+          this.x += (dx / dist) * force;
+          this.y += (dy / dist) * force;
+        }
+
         if (this.y < -30) {
           this.reset(false);
         }
@@ -521,10 +650,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const initBackdrop = () => {
+      // 3 Drifting Aurora background panels (Indigo, Cyan, and slow Purple)
       lightingBlobs = [
-        new LightBlob('rgba(129, 140, 248, 0.22)', 300, 520),
-        new LightBlob('rgba(6, 182, 212, 0.18)', 320, 580),
-        new LightBlob('rgba(99, 102, 241, 0.16)', 350, 620)
+        new LightBlob('rgba(129, 140, 248, 0.18)', 400, 600),
+        new LightBlob('rgba(6, 182, 212, 0.14)', 420, 650),
+        new LightBlob('rgba(167, 139, 250, 0.12)', 450, 700)
       ];
 
       nodes = [];
@@ -555,14 +685,15 @@ document.addEventListener('DOMContentLoaded', () => {
           y2: startY,
           x3: startX + len1 + len2 * Math.cos(angle),
           y3: startY + len2 * Math.sin(angle),
-          depth: Math.random() * 0.45 + 0.25
+          depth: Math.random() * 0.45 + 0.25,
+          progress: Math.random()
         });
       }
     };
 
     const drawBlueprintGrid = () => {
       const gridSize = 140;
-      ctx.strokeStyle = 'rgba(23, 24, 31, 0.45)';
+      ctx.strokeStyle = 'rgba(23, 24, 31, 0.4)';
       ctx.lineWidth = 0.5;
 
       const scrollOffset = (window.scrollY * 0.08) % gridSize;
@@ -583,12 +714,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.stroke();
       }
 
-      // Intersect dots
-      ctx.fillStyle = 'rgba(129, 140, 248, 0.22)';
+      // Intersect dots pulse slowly over time (twinkling grid)
+      const pulse = Math.sin(Date.now() * 0.0015) * 0.06 + 0.14;
+      ctx.fillStyle = `rgba(129, 140, 248, ${pulse})`;
       for (let x = 0; x < width; x += gridSize) {
         for (let y = -scrollOffset; y < height + gridSize; y += gridSize) {
           ctx.beginPath();
-          ctx.arc(x, y, 1.75, 0, Math.PI * 2);
+          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -607,15 +739,38 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.lineTo(path.x2, rY2);
         ctx.lineTo(path.x3, rY3);
         
-        ctx.strokeStyle = `rgba(6, 182, 212, ${path.depth * 0.22})`;
+        ctx.strokeStyle = `rgba(6, 182, 212, ${path.depth * 0.18})`;
         ctx.lineWidth = 1;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.arc(path.x1, rY1, 3, 0, Math.PI * 2);
         ctx.arc(path.x3, rY3, 3, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(129, 140, 248, ${path.depth * 0.45})`;
+        ctx.fillStyle = `rgba(129, 140, 248, ${path.depth * 0.4})`;
         ctx.fill();
+
+        // Traveling Neon pulses along the blueprint traces
+        path.progress += 0.003;
+        if (path.progress > 1) path.progress = 0;
+
+        let px, py;
+        if (path.progress < 0.6) {
+          const t = path.progress / 0.6;
+          px = path.x1 + (path.x2 - path.x1) * t;
+          py = rY1 + (rY2 - rY1) * t;
+        } else {
+          const t = (path.progress - 0.6) / 0.4;
+          px = path.x2 + (path.x3 - path.x2) * t;
+          py = rY2 + (rY3 - rY2) * t;
+        }
+
+        ctx.beginPath();
+        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.9)';
+        ctx.shadowColor = '#06B6D4';
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
       });
     };
 
@@ -630,6 +785,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
       drawBlueprintGrid();
       drawCircuitTraces();
+
+      // Soft ambient cursor spotlight follows mouse movement across the website canvas
+      const mouseGrad = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 320);
+      mouseGrad.addColorStop(0, 'rgba(129, 140, 248, 0.025)');
+      mouseGrad.addColorStop(1, 'rgba(4, 4, 6, 0)');
+      ctx.fillStyle = mouseGrad;
+      ctx.beginPath();
+      ctx.arc(mouseX, mouseY, 320, 0, Math.PI * 2);
+      ctx.fill();
 
       binaryBits.forEach(bit => {
         bit.update();
@@ -651,7 +815,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const p1 = nodes[i];
             const p2 = nodes[j];
             const depthAvg = (p1.depth + p2.depth) / 2;
-            const alpha = Math.max(0.01, Math.min(0.18, (115 - dist) / 115 * 0.18)) * depthAvg;
             
             const scrollOffset1 = window.scrollY * p1.depth * 0.16;
             const scrollOffset2 = window.scrollY * p2.depth * 0.16;
@@ -659,12 +822,25 @@ document.addEventListener('DOMContentLoaded', () => {
             const rY1 = p1.y - scrollOffset1;
             const rY2 = p2.y - scrollOffset2;
 
+            // Constellation Cursor proximity glow booster
+            const midX = (p1.x + p2.x) / 2;
+            const midY = (rY1 + rY2) / 2;
+            const dxM = midX - mouseX;
+            const dyM = midY - mouseY;
+            const distM = Math.sqrt(dxM * dxM + dyM * dyM);
+            let glowBonus = 0;
+            if (distM < 200) {
+              glowBonus = ((200 - distM) / 200) * 0.22;
+            }
+
+            const alpha = Math.max(0.01, Math.min(0.18, (115 - dist) / 115 * 0.18)) * depthAvg + glowBonus;
+
             if (rY1 > -50 && rY1 < height + 50 && rY2 > -50 && rY2 < height + 50) {
               ctx.beginPath();
               ctx.moveTo(p1.x, rY1);
               ctx.lineTo(p2.x, rY2);
               ctx.strokeStyle = `rgba(129, 140, 248, ${alpha})`;
-              ctx.lineWidth = 0.5;
+              ctx.lineWidth = glowBonus > 0 ? 0.75 : 0.5;
               ctx.stroke();
             }
           }
@@ -681,5 +857,67 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
     tick();
+  }
+
+  // -------------------------------------------------------------
+  // 7. Live Interactive Terminal Simulator
+  // -------------------------------------------------------------
+  const termBody = document.getElementById('mock-terminal-body');
+  if (termBody) {
+    const terminalLogs = [
+      { type: 'command', text: 'shaiza:~$ npm run build' },
+      { type: 'output', text: 'building client bundles...' },
+      { type: 'output', text: '✓ 14 chunks optimized (840ms)' },
+      { type: 'output', text: 'dist/index.html   (14.2 kB)' },
+      { type: 'output', text: 'dist/assets/index.js   (114.5 kB)' },
+      { type: 'output', text: 'dist/assets/style.css  (32.4 kB)' },
+      { type: 'output', text: '✔ compilation complete!' },
+      { type: 'command', text: 'shaiza:~$ netlify deploy --prod' },
+      { type: 'output', text: 'deploying site contents...' },
+      { type: 'output', text: '✔ site deployed to CDN!' },
+      { type: 'output', text: 'URL: https://shaizaanwar.netlify.app' },
+      { type: 'command', text: 'shaiza:~$ _' }
+    ];
+
+    let currentLogIndex = 0;
+    
+    const runTerminalCycle = async () => {
+      termBody.innerHTML = '';
+      currentLogIndex = 0;
+
+      while (currentLogIndex < terminalLogs.length) {
+        const log = terminalLogs[currentLogIndex];
+        const lineDiv = document.createElement('div');
+        
+        if (log.type === 'command') {
+          lineDiv.className = 'term-line';
+          // Simulate keyboard typing cadence
+          lineDiv.textContent = '';
+          termBody.appendChild(lineDiv);
+
+          const chars = log.text;
+          for (let i = 0; i < chars.length; i++) {
+            lineDiv.textContent += chars[i];
+            await new Promise(r => setTimeout(r, Math.random() * 30 + 15));
+          }
+        } else {
+          lineDiv.className = 'term-line-output';
+          lineDiv.textContent = log.text;
+          termBody.appendChild(lineDiv);
+        }
+
+        // Keep terminal scrolled to bottom
+        termBody.scrollTop = termBody.scrollHeight;
+        
+        currentLogIndex++;
+        // Short delay between execution logs
+        await new Promise(r => setTimeout(r, 650));
+      }
+
+      // Restart cycle after brief delay
+      setTimeout(runTerminalCycle, 15000);
+    };
+
+    runTerminalCycle();
   }
 });
